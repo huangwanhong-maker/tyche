@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better. It i
 
 | Date | Commits |
 |---|---|
+| [2026-12-10](2026-12-10.md) | Linear readouts and their baselines |
 | [2026-11-23](2026-11-23.md) | Census records and the Price decomposition; ranks of two samples |
 | [2026-11-21](2026-11-21.md) | Latent positions of a network with the group they are identified under; The order of two questions: classical and quantum-like models, nested, and the QQ equality; Forecasts compared: naive forecasts, the long-run variance and the test of equal accuracy |
 | [2026-11-19](2026-11-19.md) | Ideal points from votes, by EM accelerated by SQUAREM, with intervals by a parametric bootstrap |
