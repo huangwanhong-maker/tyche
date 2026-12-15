@@ -15,6 +15,12 @@
 // - ljung_box: Q = n(n + 2) Σ_{k=1}^{h} r_k²/(n − k), asymptotically χ² with h − m degrees of
 //   freedom when the series is the residual of a fitted ARMA model with m parameters (Ljung and
 //   Box 1978, Biometrika 65, 297–303; Box and Pierce 1970 for the unweighted Q).
+// - ccf: the cross-correlation r_xy(h) = γ̂_xy(h)/√(γ̂_x(0) γ̂_y(0)), γ̂_xy(h) = (1/n) Σ_{t=1}^{n−h} (x_t − x̄)(y_{t+h} − ȳ),
+//   h = 0, …, max_lag: x leads y by h (Brockwell and Davis 1991, §11.2; the divisor n, as for autocovariances).
+// - lag_distance: how far two correlation functions over the same lags are apart, as the largest and the root mean
+//   square difference over lags 1 to H, with the lag of the largest. Two runs of a model are compared so (Crommelin
+//   and Vanden-Eijnden 2008, J. Atmos. Sci. 65, 2661–2675, §5); its sampling error is read from tyche::testing's
+//   bootstrap of blocks (decision 0038).
 
 #pragma once
 
@@ -109,6 +115,48 @@ inline LjungBox ljung_box(std::span<const double> x, std::size_t lags, std::size
   lb.df = static_cast<double>(lags - fitted_parameters);
   lb.p_value = probability::ChiSquared{lb.df}.survival(lb.statistic);
   return lb;
+}
+
+inline std::vector<double> ccf(std::span<const double> x, std::span<const double> y, std::size_t max_lag) {
+  const std::size_t n = x.size();
+  if (y.size() != n) throw std::invalid_argument("tyche::time_series::ccf: two series of one length");
+  if (n == 0 || max_lag >= n) throw std::invalid_argument("tyche::time_series::ccf: max_lag < n");
+  const double mx = descriptive::mean(x), my = descriptive::mean(y);
+  const double gx = autocovariance(x, 0)[0], gy = autocovariance(y, 0)[0];
+  if (!(gx > 0) || !(gy > 0)) throw std::invalid_argument("tyche::time_series::ccf: series that are not constant");
+  const double scale = std::sqrt(gx * gy);
+  std::vector<double> r(max_lag + 1, 0.0);
+  for (std::size_t h = 0; h <= max_lag; h++) {
+    double s = 0, c = 0;  // Neumaier
+    for (std::size_t t = 0; t + h < n; t++) {
+      const double v = (x[t] - mx) * (y[t + h] - my);
+      const double u = s + v;
+      c += std::fabs(s) >= std::fabs(v) ? (s - u) + v : (v - u) + s;
+      s = u;
+    }
+    r[h] = (s + c) / static_cast<double>(n) / scale;
+  }
+  return r;
+}
+
+struct LagDistance {
+  double largest = 0;    // max over lags 1..H of |a_h − b_h|
+  double rms = 0;        // √((1/H) Σ_{h=1}^{H} (a_h − b_h)²)
+  std::size_t at = 0;    // the lag of the largest
+};
+
+// Two correlation functions over lags 0..H (lag 0 is left out: it is 1 for an autocorrelation).
+inline LagDistance lag_distance(std::span<const double> a, std::span<const double> b) {
+  if (a.size() != b.size() || a.size() < 2) throw std::invalid_argument("tyche::time_series::lag_distance: functions over the same lags 0..H, H >= 1");
+  LagDistance d;
+  double ss = 0;
+  for (std::size_t h = 1; h < a.size(); h++) {
+    const double e = std::fabs(a[h] - b[h]);
+    ss += e * e;
+    if (e > d.largest) d.largest = e, d.at = h;
+  }
+  d.rms = std::sqrt(ss / static_cast<double>(a.size() - 1));
+  return d;
 }
 
 }  // namespace tyche::time_series

@@ -37,6 +37,8 @@ The smoothing spline the smoother needs is `regression/smoothing_spline.hpp`.
 
 `bootstrap.hpp`: `bootstrap(units, statistic(multiplicity), resamples, stream, confidence, clusters)` → `Bootstrap{values, mean, se, low, high, failed}`.
 
+`laws.hpp` ([decision 0038](../development/decisions/0038-distances-between-laws-and-blocks.md)): `wasserstein1(a, b)`, W₁ between empirical laws on the line, exactly; `kolmogorov_smirnov(a, b)` → `KolmogorovSmirnov{statistic, at, effective, p_limit, p_value}` and `kolmogorov_upper(λ)`; `binned(a, b, bins or edges)` → `Binned{edges, p, q, outside_p, outside_q}` and `hellinger(p, q, HellingerForm{squared, root, euclidean})`, the forms of Arnold et al., Kühbacher et al. and Legendre and Legendre; `crps_ensemble(members, y, fair)`, plain or Ferro's fair form; `block_resample` and `block_bootstrap` of one series or two, by circular blocks. Two runs of a model are compared by the laws they show, each distance with its form named; the p-values assume independent draws, and the sampling error of a correlated run is read from blocks.
+
 `online.hpp`: `Spending::lord()`, `Spending::power(s)`; `Online({rule, alpha, initial, lambda, payout})` with `next_level()`, `test(value)` → `OnlineDecision{level, rejected, wealth, candidate}`, `run(values)`; rules `lond`, `lord++`, `saffron`, `alpha-investing`, `e-lond`.
 
 `evalues.hpp`: `calibrate(p, κ)`, `calibrate_mixture(p)`, `e_to_p(e)`, `e_mean`, `e_product`, `e_bh(e, α)`.
