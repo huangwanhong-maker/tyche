@@ -65,6 +65,10 @@
 | Segment cost | −2 times the maximised log-likelihood of the segment, up to a sum over observations independent of the segmentation (the mean model with σ² fixed: Σ w(y − ȳ_w)²/σ²) |
 | Change-point penalty | β per change point on the same −2 log-likelihood scale: BIC (SIC) (d + 1) log n, AIC 2(d + 1), Hannan–Quinn 2(d + 1) log log n, MBIC (d + 2) log n plus d Σ log(ℓ_k/n), d the parameters of a segment |
 | Robust noise variance | (1.4826 MAD of (y_{i+1} − yᵢ)/√2)², or with precisions (y_{i+1} − yᵢ)/√(1/wᵢ + 1/w_{i+1}) |
+| Periodic box | depth δ positive for a drop; the epoch E is the centre of a box; duration D the whole width; S = δ̂/σ_δ, S² the fall in χ² against a constant; every σ_δ multiplied by the series' F(D) where it carries one |
+| Factor of correlated noise | F(D) ≥ 1: the standard deviation of means over a duration D, over what the weights say |
+| Birge's ratio | q = √(χ²/(n − 1)) of the events' depths about their weighted mean, 1 when less |
+| Running windows | a length of time V, half of it on either side; `narrowest` the least half-width near an end |
 | CBS statistic and p-value | Z = (S̃_j − S̃_i)/√(k(m − k)/m) on the centred partial sums, t = Z/√((TSS − Z²)/(m − 2)); p = (1 + R)/(1 + B) |
 
 ## 5. Classes and Communities

@@ -46,6 +46,7 @@ Each record captures one decision that shapes the structure, interfaces or tooli
 | [0035](0035-census-records-and-the-price-decomposition.md) | Census records and the Price decomposition: a population at two times with its genealogy (transmission shares, arrivals by source, operators, exit reasons); the change of a character's mean decomposed exactly in four forms (survivors, incumbent, average, declared), with Price's fitness form, selection by nested groups, credits to operators, sources and reasons, the second moment, composed spans; exact in rationals | Accepted, provisionally |
 | [0036](0036-ranks-of-two-samples.md) | Ranks of two samples: Mann and Whitney's U by midranks, the area under the curve it is, and its normal test with ties | Accepted, provisionally |
 | [0037](0037-linear-readouts-and-their-baselines.md) | Linear readouts of driven systems: ridge readouts by QR, NRMSE, NARMA, Jaeger's memory capacity, and the comparison of a reservoir with its linear twin and a delay line | Proposed |
+| [0039](0039-periodic-boxes-and-trends-that-leave-them.md) | Periodic boxes in uneven series: the least-squares search over period, phase and duration, correlated noise measured at each duration, nulls from the series itself with Gumbel's law, the box's occurrences measured one by one; and running medians, lines and robust trends that leave short features standing | Proposed |
 
 ## 2. Template
 
