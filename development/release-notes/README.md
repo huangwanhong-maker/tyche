@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better. It i
 
 | Date | Commits |
 |---|---|
+| [2026-12-17](2026-12-17.md) | Assimilation begun: Kalman's filters, the smoother, particles and the batch solution; the probability of a normal point in a disc |
 | [2026-12-15](2026-12-15.md) | Distances between laws, and blocks; periodic boxes in uneven series, and trends that leave them |
 | [2026-12-10](2026-12-10.md) | Linear readouts and their baselines |
 | [2026-11-23](2026-11-23.md) | Census records and the Price decomposition; ranks of two samples |

@@ -163,3 +163,11 @@
 | Discounting | α is the reliability (Shafer's discount rate is 1 − α) | `beliefs::discount` |
 | Möbius back | values within 4n ε × the largest value of zero set to zero; masses down to the tolerance below zero taken as zero, further below refused | `beliefs::from_vector` |
 | Credal operations | defined for normal mass functions only; m(∅) > 0 refused | `beliefs::lower_expectation` |
+
+## 10. Assimilation
+
+| Symbol or term | Convention | Code |
+|---|---|---|
+| x̂, P | the mean and covariance of the state's law, given the measurements so far | `assimilation::Normal` |
+| F, Q; H, R | the motion's matrix or Jacobian and its noise's covariance; the measurement's and its noise's | `predict`, `update` |
+| ν, S | the innovation y − h(x̂) and its covariance HPHᵀ + R | `Innovation` |

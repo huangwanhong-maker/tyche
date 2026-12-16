@@ -48,6 +48,7 @@ Each record captures one decision that shapes the structure, interfaces or tooli
 | [0037](0037-linear-readouts-and-their-baselines.md) | Linear readouts of driven systems: ridge readouts by QR, NRMSE, NARMA, Jaeger's memory capacity, and the comparison of a reservoir with its linear twin and a delay line | Proposed |
 | [0038](0038-distances-between-laws-and-blocks.md) | Distances between the laws of two samples (Wasserstein-1, two-sample Kolmogorov–Smirnov, Hellinger in three declared forms), the CRPS of an ensemble, the circular block bootstrap, the cross-correlation and the distance between correlation functions | Proposed |
 | [0039](0039-periodic-boxes-and-trends-that-leave-them.md) | Periodic boxes in uneven series: the least-squares search over period, phase and duration, correlated noise measured at each duration, nulls from the series itself with Gumbel's law, the box's occurrences measured one by one; and running medians, lines and robust trends that leave short features standing | Proposed |
+| [0040](0040-assimilation-begun-and-a-normal-point-in-a-disc.md) | `assimilation` begun: Kalman's filter linear, extended and unscented, the smoother, particles, the batch solution; and the probability that a normal point of the plane falls in a disc | Proposed |
 
 ## 2. Template
 
