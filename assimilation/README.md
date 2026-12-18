@@ -1,6 +1,6 @@
 # assimilation: The State of a Moving System, From What Is Seen of It
 
-*Status: draft (2026-12-17; [decision 0040](../development/decisions/0040-assimilation-begun-and-a-normal-point-in-a-disc.md), proposed).* Ensemble and variational methods are planned.
+*Status: draft (2026-12-17; [decision 0040](../development/decisions/0040-assimilation-begun-and-a-normal-point-in-a-disc.md), proposed).* [Global and local ensemble transforms](ensemble.md) support sparse measurements and correlated errors.
 
 ## 1. Concepts
 
@@ -15,7 +15,11 @@ A state moves by a model with its noise, and measurements with theirs are made o
 
 `filters.hpp`: `Normal`, `predict`, `update`, `Innovation`, `Step`, `smooth`; `Unscented`; `Particles`; `BatchFit`, `batch`.
 
+`ensemble.hpp` and `local.hpp` add the symmetric square-root analysis, trajectory smoothing, compact localization and conditional predictions for withheld readings.
+
 ## 3. Checks
+
+[Ensemble checks](ensemble.md#work-and-checks) compare member-space results with direct Gaussian conditioning in observation space.
 
 `check_assimilation.cpp` (15): the filter's and the smoother's laws against the joint normal law conditioned at once; the innovations' likelihood against the record's; the unscented transform exact on linear maps and, on a square, to the second order; the extended and unscented filters on a pendulum watched from aside; particles against Kalman's; a batch's covariance against the spread of its estimates.
 
@@ -28,4 +32,4 @@ A state moves by a model with its noise, and measurements with theirs are made o
   - Schweppe (1965), *IEEE Trans. Inf. Theory* 11, 61;
   - Gordon, Salmond and Smith (1993), *IEE Proc. F* 140, 107;
   - Julier and Uhlmann (1997), *Proc. SPIE* 3068, 182.
-- **Open:** ensemble and variational methods, for fields of many cells; square-root forms; the noises estimated from the innovations.
+- **Open:** variational assimilation, scalable handling of very large correlated blocks and noise estimation from innovations.

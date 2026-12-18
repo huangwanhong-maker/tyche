@@ -5,5 +5,7 @@ target_include_directories(tyche_assimilation INTERFACE ${CMAKE_CURRENT_SOURCE_D
 target_compile_features(tyche_assimilation INTERFACE cxx_std_20)
 target_link_libraries(tyche_assimilation INTERFACE calx::linalg calx::random calx::solvers)
 if(TYCHE_CHECKS)
+  tyche_add_check(check_tyche_local SOURCES tests/check_local.cpp LIBRARIES tyche::assimilation)
+  tyche_add_check(check_tyche_ensemble SOURCES tests/check_ensemble.cpp LIBRARIES tyche::assimilation)
   tyche_add_check(check_tyche_assimilation SOURCES tests/check_assimilation.cpp LIBRARIES tyche::assimilation calx::random)
 endif()
